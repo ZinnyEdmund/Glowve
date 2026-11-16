@@ -91,8 +91,8 @@ serve(async (req) => {
       })
     }
 
-    const shippingCost = subtotal >= 100 ? 0 : 15
-    const tax = Number((subtotal * 0.08).toFixed(2))
+    const shippingCost = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_COST
+    const tax = Number((subtotal * TAX_RATE).toFixed(2))
     const total = Number((subtotal + shippingCost + tax).toFixed(2))
     const orderNumber =
       'ORD-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase()

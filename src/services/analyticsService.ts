@@ -7,7 +7,7 @@ export function calculateAnalytics(orders: Order[]): AnalyticsData {
 
   const totalOrders = orders.length
 
-  const uniqueCustomers = new Set(orders.map(o => o.userEmail)).size
+  const uniqueCustomers = new Set(orders.map(o => o.userId)).size
 
   const averageOrderValue = totalOrders > 0 ? totalRevenue / totalOrders : 0
 
@@ -101,7 +101,7 @@ function generateCustomerGrowth(orders: Order[]) {
     if (!customersByDate.has(date)) {
       customersByDate.set(date, new Set())
     }
-    customersByDate.get(date)!.add(order.userEmail)
+    customersByDate.get(date)!.add(order.userId)
   })
 
   let cumulativeCustomers = 0

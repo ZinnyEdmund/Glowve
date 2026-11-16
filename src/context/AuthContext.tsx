@@ -21,7 +21,7 @@ const AuthContext = createContext<AuthCtx | undefined>(undefined);
 async function fetchProfile(userId: string, fallbackEmail: string): Promise<User> {
   const { data, error } = await supabase
     .from("profiles")
-    .select("email, name, phone, role")
+    .select("email, name, phone, role, phone_verified")
     .eq("id", userId)
     .single();
 
@@ -35,6 +35,7 @@ async function fetchProfile(userId: string, fallbackEmail: string): Promise<User
     name: data.name,
     role: data.role as "user" | "admin",
     phone: data.phone ?? undefined,
+    isPhoneVerified: data.phone_verified ?? false,
   };
 }
 
