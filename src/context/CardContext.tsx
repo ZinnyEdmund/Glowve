@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useMemo } from "react";
+import { createContext, useContext, useState, useEffect, useMemo } from "react";
 import type { ReactNode } from "react";
 import type { CartItem, Product } from "../types";
 
@@ -15,8 +15,22 @@ type CartCtx = {
 const CartContext = createContext<CartCtx | undefined>(undefined);
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [cart, setCart] = useState<CartItem[]>([]);
+  const [cart, setCart] = useState<CartItem[]>(() => {
+    try {
+      const saved = localStorage.getItem("glowve_cart");
+      return saved ? (JSON.parse(saved) as CartItem[]) : [];
+    } catch {
+      return [];
+    }
+  });
 
+  useEffect(() => {
+    try {
+      localStorage.setItem("glowve_cart", JSON.stringify(cart));
+    } catch {
+      // storage full or blocked: the cart just won't persist
+    }
+  }, [cart]);
   const addToCart = (product: Product) => {
     setCart((prev) => {
       const existing = prev.find((item) => item.id === product.id);
@@ -24,7 +38,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         return prev.map((item) =>
           item.id === product.id
             ? { ...item, quantity: item.quantity + 1 }
-            : item
+            : item,
         );
       }
       return [...prev, { ...product, quantity: 1 }];
@@ -41,8 +55,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     } else {
       setCart((prev) =>
         prev.map((item) =>
-          item.id === productId ? { ...item, quantity } : item
-        )
+          item.id === productId ? { ...item, quantity } : item,
+        ),
       );
     }
   };
@@ -54,7 +68,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     const count = cart.reduce((sum, item) => sum + item.quantity, 0);
     const total = cart.reduce(
       (sum, item) => sum + item.price * item.quantity,
-      0
+      0,
     );
     return { cartCount: count, cartTotal: total };
   }, [cart]);
@@ -70,7 +84,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       cartCount,
       cartTotal,
     }),
-    [cart, cartCount, cartTotal]
+    [cart, cartCount, cartTotal],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

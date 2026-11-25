@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+  <body>
+    <div id="root"></div>
+    <script>
+      window.__errors = [];
+      function report(msg) {
+        window.__errors.push(String(msg));
+        document.body.setAttribute('data-error', window.__errors.join(' || '));
+        var pre = document.createElement('pre');
+        pre.id = 'err';
+        pre.textContent = window.__errors.join('\n\n');
+        document.body.appendChild(pre);
+      }
+      window.addEventListener('error', function (e) {
+        report((e.error && e.error.stack) || e.message);
+      });
+      window.addEventListener('unhandledrejection', function (e) {
+        report((e.reason && e.reason.stack) || e.reason);
+      });
+    </script>
+    <script type="module" src="/dev/main.tsx"></script>
+  </body>
+</html>

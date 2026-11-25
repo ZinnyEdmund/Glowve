@@ -26,6 +26,10 @@ type ShippingInput = {
   country: string
 }
 
+const FREE_SHIPPING_THRESHOLD = 50000
+const SHIPPING_COST = 2500
+const TAX_RATE = 0.08
+
 serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
 

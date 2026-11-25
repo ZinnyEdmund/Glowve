@@ -10,7 +10,7 @@ interface Badge {
 }
 
 const BADGES: Badge[] = [
-  { icon: Truck, title: "Free Shipping", description: "On orders over $50" },
+  { icon: Truck, title: "Free Shipping", description: "On orders over ₦50,000" },
   { icon: Shield, title: "Secure Payment", description: "100% protected checkout" },
   { icon: Headphones, title: "24/7 Support", description: "Dedicated customer service" },
   { icon: Gift, title: "Gift Cards", description: "Perfect for any occasion" },

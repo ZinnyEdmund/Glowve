@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom"
-import { Facebook, Instagram, Twitter, Send } from "lucide-react"
+import { Send } from "lucide-react"
+import { Facebook, Instagram, Twitter } from "./SocialIcons"
 import { useState } from "react"
 import { toast } from "sonner"
 

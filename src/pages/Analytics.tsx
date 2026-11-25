@@ -3,7 +3,7 @@ import { useOrders } from '../context/OrderContext'
 import { calculateAnalytics } from '../services/analyticsService'
 import { formatCurrency } from '../utils/formatters'
 import { LineChart, Line, BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts'
-import { DollarSign, Package, Users, TrendingUp } from 'lucide-react'
+import {  Package, Users, TrendingUp } from 'lucide-react'
 import Loader from '../components/common/Loader'
 
 const COLORS = ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#EC4899']
@@ -31,7 +31,8 @@ export default function Analytics() {
         <div className="bg-linear-to-br from-blue-500 to-blue-600 rounded-xl p-6 text-white shadow-lg">
           <div className="flex items-center justify-between mb-2">
             <p className="text-blue-100 text-sm font-semibold">Total Revenue</p>
-            <DollarSign className="w-8 h-8" />
+            {/* <Banknote className="w-8 h-8" /> */}
+            <span className="text-3xl font-semibold">₦</span>
           </div>
           <p className="text-4xl font-bold mb-1">{formatCurrency(analytics.totalRevenue)}</p>
           <p className="text-blue-100 text-sm">All time earnings</p>
@@ -80,7 +81,7 @@ export default function Analytics() {
                 dataKey="date" 
                 tickFormatter={(date: number) => new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
               />
-              <YAxis tickFormatter={(value: number) => `$${value}`} />
+              <YAxis  width={80} tickFormatter={(value: number) => `₦${value.toLocaleString('en-NG')}`} />
               <Tooltip 
                 formatter={(value: number | string) => formatCurrency(Number(value))}
                 labelFormatter={(date: number) => new Date(date).toLocaleDateString()}

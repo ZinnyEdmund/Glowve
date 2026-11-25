@@ -1,5 +1,7 @@
 import { useState } from "react";
 import type { Product } from "../types";
+import { formatCurrency } from "../utils/formatters";
+import { Link } from "react-router-dom";
 
 type Props = {
   product: Product;
@@ -16,20 +18,21 @@ export default function ProductCard({ product, onAdd }: Props) {
   return (
     <div className="group bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100">
       {/* Image Container with Carousel */}
-      <div className="relative aspect-square overflow-hidden bg-gray-100">
+      <Link
+        to={`/products/${product.id}`}
+        className="relative block aspect-square overflow-hidden bg-gray-100"
+      >
         {/* Discount Badge */}
         {hasDiscount && (
           <div className="absolute top-3 left-3 bg-red-500 text-white px-2 py-1 rounded-lg text-xs font-bold z-10 shadow-lg">
             -{discount.toFixed(0)}% OFF
           </div>
         )}
-
         {/* Rating Badge */}
         <div className="absolute top-3 right-3 bg-white/90 backdrop-blur px-2 py-1 rounded-lg text-xs font-semibold z-10 shadow-lg flex items-center gap-1">
           <span className="text-yellow-500">★</span>
           <span>{product.rating.toFixed(1)}</span>
         </div>
-
         {/* Product Image */}
         <img
           src={product.images?.[currentImg] || product.thumbnail}
@@ -39,19 +42,20 @@ export default function ProductCard({ product, onAdd }: Props) {
           }`}
           onLoad={() => setImgLoaded(true)}
         />
-
         {/* Loading Skeleton */}
         {!imgLoaded && (
           <div className="absolute inset-0 bg-gray-200 animate-pulse" />
         )}
-
         {/* Image Navigation Dots */}
         {product.images && product.images.length > 1 && (
           <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10">
             {product.images.slice(0, 4).map((_, idx) => (
               <button
                 key={idx}
-                onClick={() => setCurrentImg(idx)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setCurrentImg(idx);
+                }}
                 className={`w-2 h-2 rounded-full transition-all ${
                   currentImg === idx
                     ? "bg-white w-6"
@@ -62,10 +66,9 @@ export default function ProductCard({ product, onAdd }: Props) {
             ))}
           </div>
         )}
-
         {/* Quick View Overlay */}
         <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"></div>
-      </div>
+      </Link>
 
       {/* Content */}
       <div className="p-4">
@@ -83,7 +86,9 @@ export default function ProductCard({ product, onAdd }: Props) {
 
         {/* Title */}
         <h3 className="font-semibold text-gray-900 mb-2 line-clamp-2 min-h-12">
-          {product.title}
+          <Link to={`/products/${product.id}`} className="hover:text-[#755757]">
+            {product.title}
+          </Link>
         </h3>
 
         {/* Description */}
@@ -96,11 +101,11 @@ export default function ProductCard({ product, onAdd }: Props) {
           <div>
             <div className="flex items-baseline gap-2">
               <span className="text-2xl font-bold text-gray-900">
-                ${product.price.toFixed(2)}
+                {formatCurrency(product.price)}
               </span>
               {hasDiscount && (
                 <span className="text-sm text-gray-400 line-through">
-                  ${(product.price / (1 - discount / 100)).toFixed(2)}
+                  {formatCurrency(product.price / (1 - discount / 100))}
                 </span>
               )}
             </div>

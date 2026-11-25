@@ -1,23 +1,25 @@
-import { Routes, Route } from "react-router-dom"
-import MainLayout from "./layouts/MainLayout"
-import AuthLayout from "./layouts/AuthLayout"
-import Home from "./pages/Home"
-import Login from "./pages/Login"
-import Register from "./pages/Register"
-import ForgotPassword from "./pages/ForgottenPassword"
-import ResetPassword from "./pages/ResetPassword"
-import Profile from "./pages/Profile"
-import Orders from "./pages/Orders"
-import OrderDetails from "./pages/OrderDetails"
-import Analytics from "./pages/Analytics"
-import Cart from "./pages/Cart"
-import Checkout from "./pages/Checkout"
-import PaymentSuccess from "./pages/PaymentSuccess"
-import PaymentFailed from "./pages/PaymentFailed"
-import PaymentCallback from "./pages/PaymentCallback"
-import Products from "./pages/Products"
-import VerifyPhone from "./pages/VerifyPhone"
-import ProtectedRoute from "./components/ProtectedRoute"
+import { Routes, Route } from "react-router-dom";
+import MainLayout from "./layouts/MainLayout";
+import AuthLayout from "./layouts/AuthLayout";
+import Home from "./pages/Home";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import ForgotPassword from "./pages/ForgottenPassword";
+import ResetPassword from "./pages/ResetPassword";
+import Profile from "./pages/Profile";
+import Orders from "./pages/Orders";
+import OrderDetails from "./pages/OrderDetails";
+import Analytics from "./pages/Analytics";
+import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
+import PaymentSuccess from "./pages/PaymentSuccess";
+import PaymentFailed from "./pages/PaymentFailed";
+import PaymentCallback from "./pages/PaymentCallback";
+import Products from "./pages/Products";
+import VerifyPhone from "./pages/VerifyPhone";
+import ProtectedRoute from "./components/ProtectedRoute";
+import ProductDetail from "./pages/ProductDetail";
+import InfoPage from "./pages/InfoPage";
 
 export default function App() {
   return (
@@ -37,8 +39,16 @@ export default function App() {
       <Route element={<MainLayout />}>
         <Route path="/" element={<Home />} />
         <Route path="/products" element={<Products />} />
+        <Route path="/products/:id" element={<ProductDetail />} />
+        <Route path="/about" element={<InfoPage page="about" />} />
+        <Route path="/contact" element={<InfoPage page="contact" />} />
+        <Route path="/shipping" element={<InfoPage page="shipping" />} />
+        <Route path="/returns" element={<InfoPage page="returns" />} />
+        <Route path="/faq" element={<InfoPage page="faq" />} />
+        <Route path="/privacy" element={<InfoPage page="privacy" />} />
+        <Route path="/terms" element={<InfoPage page="terms" />} />
         <Route path="/cart" element={<Cart />} />
-        
+
         <Route
           path="/checkout"
           element={
@@ -89,5 +99,5 @@ export default function App() {
         />
       </Route>
     </Routes>
-  )
+  );
 }
