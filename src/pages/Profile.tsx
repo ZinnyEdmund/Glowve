@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { getDefaultAddress, saveDefaultAddress } from '../services/addressService'
 import { updateProfileInfo } from '../services/profileService'
@@ -13,7 +14,8 @@ import {
   Save,
   Check,
   User,
-  Crown
+  Crown,
+  ShieldCheck
 } from 'lucide-react'
 import Loader from '../components/common/Loader'
 
@@ -227,6 +229,20 @@ export default function Profile() {
                 <div className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900 flex items-center gap-2">
                   <Phone className="w-4 h-4" />
                   <span>{form.phone || 'Not provided'}</span>
+                  {form.phone && (
+                    user.isPhoneVerified ? (
+                      <span className="ml-auto text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full font-semibold flex items-center gap-1">
+                        <ShieldCheck className="w-3 h-3" /> Verified
+                      </span>
+                    ) : (
+                      <Link
+                        to="/verify-phone"
+                        className="ml-auto text-xs text-[#755757] hover:text-[#5a4242] font-semibold"
+                      >
+                        Verify phone →
+                      </Link>
+                    )
+                  )}
                 </div>
               )}
             </div>

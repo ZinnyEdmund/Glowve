@@ -12,7 +12,8 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.112.3",
     "@tailwindcss/vite": "^4.1.16",
-    "lucide-react": "^0.548.0",
+    "lucide": "^1.80.0",
+    "lucide-react": "^1.76.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-hook-form": "^7.76.1",

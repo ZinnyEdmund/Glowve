@@ -1,4 +1,4 @@
-import { Mail, Users, CheckCircle } from "lucide-react"
+import { Mail, CheckCircle } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 
@@ -47,17 +47,10 @@ export default function Newsletter() {
         <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">
           Stay in the loop
         </h2>
-        <p className="text-gray-500 text-sm sm:text-base mb-4 max-w-sm mx-auto leading-relaxed">
+        <p className="text-gray-500 text-sm sm:text-base mb-8 max-w-sm mx-auto leading-relaxed">
           Exclusive deals, new arrivals, and beauty tips — straight to your inbox.
         </p>
 
-        {/* Social proof trust signal */}
-        <div className="flex items-center justify-center gap-2 mb-8">
-          <Users size={13} className="text-gray-400" />
-          <span className="text-xs text-gray-400">
-            Join <span className="font-semibold text-gray-600">14,000+</span> subscribers
-          </span>
-        </div>
 
         {/* SUCCESS STATE */}
         {state === "success" ? (

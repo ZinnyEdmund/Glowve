@@ -1,38 +1,30 @@
-import { Link } from "react-router-dom"
-import { ArrowRight } from "lucide-react"
-import bag from "/bag.jpg"
-import blush from "/blush.jpg"
-import necklace1 from "/necklace1.jpg"
-import myskincare from "/myskincare.jpg"
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import bag from "/bag.jpg";
+import blush from "/blush.jpg";
+import necklace1 from "/necklace1.jpg";
+import myskincare from "/myskincare.jpg";
 
 const FEATURES = [
-  { pic: bag, name: "Fashion", count: "120+ styles", to: "/products?category=fashion" },
-  { pic: blush, name: "Beauty", count: "80+ products", to: "/products?category=beauty" },
-  { pic: necklace1, name: "Jewelry", count: "60+ pieces", to: "/products?category=jewelry" },
-  { pic: myskincare, name: "Skincare", count: "40+ essentials", to: "/products?category=skincare" },
-]
+  { pic: bag, name: "Fashion", to: "/products?category=fashion" },
+  { pic: blush, name: "Beauty", to: "/products?category=beauty" },
+  { pic: necklace1, name: "Jewelry", to: "/products?category=jewelry" },
+  { pic: myskincare, name: "Skincare", to: "/products?category=skincare" },
+];
 
-/**
- * Feature — Category grid
- *
- * Improvements vs. previous:
- * - Added item count per category so users have context before clicking
- * - Grid is now 2 col mobile → 4 col lg, but also 2 col sm with wider gap
- *   (true 3-col state isn't needed here since 4 items naturally fit 2/4)
- * - Gradient intensifies on hover for a more intentional overlay response
- */
 export default function Feature() {
   return (
     <section className="py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
         {/* HEADER */}
         <div className="flex items-end justify-between mb-10">
           <div>
             <p className="text-[11px] font-semibold text-[#755757] uppercase tracking-widest mb-2">
               Browse by
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">Categories</h2>
+            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">
+              Categories
+            </h2>
           </div>
           <Link
             to="/products"
@@ -48,12 +40,12 @@ export default function Feature() {
 
         {/* GRID */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-          {FEATURES.map(item => (
+          {FEATURES.map((item) => (
             <Link
               key={item.name}
               to={item.to}
               className="group relative overflow-hidden rounded-2xl bg-gray-100 aspect-[3/4] block"
-              aria-label={`Browse ${item.name} — ${item.count}`}
+              aria-label={`Browse ${item.name}`}
             >
               {/* IMAGE */}
               <img
@@ -69,10 +61,9 @@ export default function Feature() {
               {/* LABEL */}
               <div className="absolute bottom-0 left-0 right-0 p-5">
                 {/* Item count — visible at rest, slightly dimmed */}
-                <p className="text-white/55 text-[11px] uppercase tracking-wider font-medium mb-1 group-hover:text-white/80 transition-colors duration-200">
-                  {item.count}
-                </p>
-                <h3 className="text-white font-bold text-lg leading-tight">{item.name}</h3>
+                <h3 className="text-white font-bold text-lg leading-tight">
+                  {item.name}
+                </h3>
                 <span className="inline-flex items-center gap-1 text-white/60 text-xs mt-2 group-hover:text-white group-hover:gap-1.5 transition-all duration-200">
                   Shop now
                   <ArrowRight size={11} />
@@ -94,5 +85,5 @@ export default function Feature() {
         </div>
       </div>
     </section>
-  )
+  );
 }

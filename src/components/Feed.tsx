@@ -1,6 +1,7 @@
 import { memo, useState } from "react"
 import type { FC } from "react"
-import { Instagram, Heart } from "lucide-react"
+import { Heart } from "lucide-react"
+import { Instagram } from "./SocialIcons"
 
 interface InstaPost {
   id: number

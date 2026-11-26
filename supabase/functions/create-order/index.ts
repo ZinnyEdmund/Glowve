@@ -26,6 +26,10 @@ type ShippingInput = {
   country: string
 }
 
+const FREE_SHIPPING_THRESHOLD = 50000
+const SHIPPING_COST = 2500
+const TAX_RATE = 0.08
+
 serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
 
@@ -91,8 +95,8 @@ serve(async (req) => {
       })
     }
 
-    const shippingCost = subtotal >= 100 ? 0 : 15
-    const tax = Number((subtotal * 0.08).toFixed(2))
+    const shippingCost = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_COST
+    const tax = Number((subtotal * TAX_RATE).toFixed(2))
     const total = Number((subtotal + shippingCost + tax).toFixed(2))
     const orderNumber =
       'ORD-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase()

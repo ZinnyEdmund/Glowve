@@ -1,8 +1,8 @@
 import { Building2, Landmark } from 'lucide-react'
 
-export const SHIPPING_COST = 15.00
+export const SHIPPING_COST = 2500
 export const TAX_RATE = 0.08 // 8% tax
-export const FREE_SHIPPING_THRESHOLD = 100
+export const FREE_SHIPPING_THRESHOLD = 50000
 
 export const ORDER_STATUS_LABELS = {
   pending: 'Pending',
